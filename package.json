@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts && node scripts/check-budget.ts",
     "test": "vitest run",
     "check-content": "node scripts/check-content.ts",
     "sync-projects": "node scripts/sync-projects.ts",
