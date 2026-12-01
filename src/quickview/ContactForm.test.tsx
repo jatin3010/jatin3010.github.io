@@ -12,7 +12,7 @@ vi.mock('../analytics/track.ts', () => ({ track: vi.fn() }));
 const mocked = vi.mocked(submitEnquiry);
 const EMAIL = 'me@example.com';
 const setup = (kind: 'freelance' | 'job' = 'freelance') => {
-  const view = render(<ContactForm kind={kind} accessKey="k" email={EMAIL} />);
+  const view = render(<ContactForm kind={kind} accessKey="k" email={EMAIL} phone="+91 76783 38863" />);
   return { form: view.container.querySelector('form')!, button: screen.getByRole('button') as HTMLButtonElement };
 };
 const fill = () => {
@@ -86,4 +86,19 @@ test('honeypot filled: no analytics event even though result is sent', async () 
   fireEvent.submit(form);
   await screen.findByText(/Message sent/);
   expect(track).not.toHaveBeenCalled();
+});
+
+test('without an access key: no form, direct email and WhatsApp links per kind', () => {
+  for (const [kind, subject, text] of [
+    ['freelance', '[Freelance] Project enquiry', "Hi Jatin, I'd like to discuss a project."],
+    ['job', '[Job] Job offer', "Hi Jatin, I'd like to talk about a job opportunity."],
+  ] as const) {
+    const { container, unmount } = render(<ContactForm kind={kind} accessKey="" email={EMAIL} phone="+91 76783 38863" />);
+    expect(container.querySelector('form')).toBeNull();
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain(`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`);
+    expect(hrefs).toContain(`https://wa.me/917678338863?text=${encodeURIComponent(text)}`);
+    expect(hrefs).toContain('tel:+917678338863');
+    unmount();
+  }
 });

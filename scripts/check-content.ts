@@ -6,7 +6,7 @@ import { manualProjects } from '../src/data/projects.manual.ts';
 const problems = [
   ...findPlaceholders({ profile, manualProjects }).map((p) => `placeholder: ${p}`),
   ...findMissingAssets(
-    [profile.photo.src, profile.resumeUrl, '/og.png', '/count.js', ...manualProjects.flatMap((p) => p.screenshots.map((s) => s.src))],
+    [profile.photo.src, profile.resumeUrl, '/og.png', ...(profile.analyticsCode ? ['/count.js'] : []), ...manualProjects.flatMap((p) => p.screenshots.map((s) => s.src))],
     join(import.meta.dirname, '..', 'public'),
   ).map((p) => `missing asset: ${p}`),
 ];

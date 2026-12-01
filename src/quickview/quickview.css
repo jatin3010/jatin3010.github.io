@@ -141,6 +141,15 @@ main > section > h2 {
   margin-top: 0.5rem;
 }
 
+.hero h1 .first { display: block; }
+.hero h1 .last {
+  display: block;
+  font-size: 0.32em;
+  letter-spacing: 0.08em;
+  color: var(--dust);
+  margin-top: 0.25em;
+}
+
 .hero .role {
   font: 400 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 var(--display);
   letter-spacing: 0.03em;

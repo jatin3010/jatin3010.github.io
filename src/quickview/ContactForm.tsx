@@ -9,7 +9,7 @@ export const SUCCESS_MESSAGE = "Message sent — I'll reply within 2 working day
 type Field = 'name' | 'email' | 'company' | 'message';
 type Errors = Partial<Record<Field, string>>;
 
-export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; accessKey: string; email: string }) {
+export function ContactForm({ kind, accessKey, email, phone }: { kind: EnquiryKind; accessKey: string; email: string; phone: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
@@ -63,6 +63,20 @@ export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; acc
       </div>
     );
   };
+
+  if (!accessKey) {
+    // no form backend configured yet: offer direct contact instead of a form that cannot send
+    const digits = phone.replace(/\D/g, '');
+    const subject = job ? '[Job] Job offer' : '[Freelance] Project enquiry';
+    const text = job ? "Hi Jatin, I'd like to talk about a job opportunity." : "Hi Jatin, I'd like to discuss a project.";
+    return (
+      <ul className="direct">
+        <li><a href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>Email {email}</a></li>
+        <li><a href={`https://wa.me/${digits}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></li>
+        <li><a href={`tel:+${digits}`}>Call {phone}</a></li>
+      </ul>
+    );
+  }
 
   return (
     <form action={WEB3FORMS_URL} method="post" onSubmit={onSubmit}>

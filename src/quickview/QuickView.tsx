@@ -27,13 +27,13 @@ export function QuickView({ profile, projects }: { profile: Profile; projects: P
           <p id="thanks" role="status">{SUCCESS_MESSAGE}</p>
           <section id="hire" aria-labelledby="hire-title">
             <h3 id="hire-title">Hire me for a project</h3>
-            <ContactForm kind="freelance" accessKey={profile.formAccessKey} email={profile.email} />
-            {mail}
+            <ContactForm kind="freelance" accessKey={profile.formAccessKey} email={profile.email} phone={profile.phone} />
+            {profile.formAccessKey && mail}
           </section>
           <section id="job" aria-labelledby="job-title">
             <h3 id="job-title">Offer me a job</h3>
-            <ContactForm kind="job" accessKey={profile.formAccessKey} email={profile.email} />
-            {mail}
+            <ContactForm kind="job" accessKey={profile.formAccessKey} email={profile.email} phone={profile.phone} />
+            {profile.formAccessKey && mail}
           </section>
         </section>
       </main>

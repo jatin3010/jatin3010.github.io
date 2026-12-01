@@ -16,9 +16,9 @@ test('canonical and og:url equal SITE_URL', () => {
 test('og:image is SITE_URL + og.png', () => {
   expect(html).toContain('content="https://jatin3010.github.io/og.png"');
 });
-test('JSON-LD parses; Person name Jatin, url SITE_URL, 4 CreativeWork items', () => {
+test('JSON-LD parses; Person name Jatin Sharma, url SITE_URL, 4 CreativeWork items', () => {
   const [person, list] = ld(html)['@graph'];
-  expect(person).toMatchObject({ '@type': 'Person', name: 'Jatin', url: SITE_URL });
+  expect(person).toMatchObject({ '@type': 'Person', name: 'Jatin Sharma', url: SITE_URL });
   expect(person.sameAs.every((u: string) => u.startsWith('http'))).toBe(true);
   expect(list.itemListElement.map((i: any) => i.item['@type'])).toEqual(Array(4).fill('CreativeWork'));
 });
@@ -30,6 +30,9 @@ test('escapes </script> in JSON-LD', () => {
 test('no TODO text in the head', () => expect(html).not.toContain('TODO'));
 test('no analytics script while analyticsCode is a TODO', () => {
   expect(buildHead({ ...profile, analyticsCode: 'TODO: x' }, projects, SITE_URL)).not.toContain('goatcounter');
+});
+test('no analytics script when analyticsCode is empty', () => {
+  expect(buildHead({ ...profile, analyticsCode: '' }, projects, SITE_URL)).not.toContain('goatcounter');
 });
 test('analytics script once analyticsCode is set', () => {
   const h = buildHead({ ...profile, analyticsCode: 'jatin' }, projects, SITE_URL);

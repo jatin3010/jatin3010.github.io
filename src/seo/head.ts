@@ -44,7 +44,7 @@ export function buildHead(profile: Profile, projects: Project[], siteUrl: string
     meta('name', 'twitter:card', 'summary_large_image'),
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
   ];
-  if (!profile.analyticsCode.startsWith('TODO:'))
+  if (profile.analyticsCode && !profile.analyticsCode.startsWith('TODO:'))
     lines.push(
       `<script data-goatcounter="https://${esc(profile.analyticsCode)}.goatcounter.com/count" async src="/count.js"></script>`,
     );

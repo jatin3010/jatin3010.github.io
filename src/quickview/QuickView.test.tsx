@@ -61,8 +61,14 @@ test('images have alt, width, height; only the hero photo is eager', () => {
   });
 });
 
-test('form works without JavaScript', () => {
+test('without an access key the sections show direct contact, no forms', () => {
   render();
+  expect(document.querySelectorAll('form')).toHaveLength(0);
+  expect(document.querySelectorAll('#hire a[href^="mailto:"], #job a[href^="mailto:"]')).toHaveLength(2);
+});
+
+test('form works without JavaScript', () => {
+  document.body.innerHTML = renderToString(<QuickView profile={{ ...profile, formAccessKey: 'k' }} projects={mergeProjects(snapshot, manualProjects)} />);
   const forms = document.querySelectorAll('form');
   expect(forms).toHaveLength(2);
   forms.forEach((f) => {
