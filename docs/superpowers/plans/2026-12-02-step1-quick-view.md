@@ -386,7 +386,7 @@ Use the frontend-design skill for this task. The look: deep black, off-white typ
   - a **GoatCounter site code** (he signs up at goatcounter.com)
 
   He also reviews the drafted project copy from Task 4.
-- [ ] **Step 2:** Fill them in. Run `npm run check-content && npm test && npm run build`. Expected: all pass.
+- [ ] **Step 2:** Download GoatCounter's script: `curl -sSfL https://gc.zgo.at/count.js -o public/count.js`. Regenerate `public/og.png` from the preview (same command as Task 8 Step 2) now the real intro and photo are in. Fill them in. Run `npm run check-content && npm test && npm run build`. Expected: all pass.
 - [ ] **Step 3: Commit and push** `content: launch profile`. Expected: the Actions run is green and `https://jatin3010.github.io/` returns 200 with all four project titles in the raw HTML (`curl -s https://jatin3010.github.io/ | grep -o 'id="project-' | wc -l` prints 4).
 - [ ] **Step 4:** Run Lighthouse on the live URL (mobile). Expected: the Global Constraints scores. Send one test enquiry of each kind. Expected: both arrive with the `[Freelance]` / `[Job]` subjects, and GoatCounter shows `form-sent-freelance` and `form-sent-job`.
 - [ ] **Step 5:** Turn off the brainstorm mockup server.

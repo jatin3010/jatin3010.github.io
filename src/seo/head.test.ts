@@ -27,12 +27,14 @@ test('escapes </script> in JSON-LD', () => {
   expect(evil).not.toContain('</script><b>');
   expect(ld(evil)['@graph'][0].name).toBe('x</script><b>');
 });
-test('no TODO text or analytics script while placeholders remain', () => {
-  expect(html).not.toContain('TODO');
-  expect(html).not.toContain('goatcounter');
-  expect(buildHead({ ...profile, analyticsCode: 'abc' }, projects, SITE_URL)).toContain(
-    'data-goatcounter="https://abc.goatcounter.com/count"',
-  );
+test('no TODO text in the head', () => expect(html).not.toContain('TODO'));
+test('no analytics script while analyticsCode is a TODO', () => {
+  expect(buildHead({ ...profile, analyticsCode: 'TODO: x' }, projects, SITE_URL)).not.toContain('goatcounter');
+});
+test('analytics script once analyticsCode is set', () => {
+  const h = buildHead({ ...profile, analyticsCode: 'jatin' }, projects, SITE_URL);
+  expect(h).toContain('data-goatcounter="https://jatin.goatcounter.com/count"');
+  expect(h).toContain('src="/count.js"');
 });
 test('sitemap lists SITE_URL; robots points to sitemap', () => {
   expect(buildSitemap(SITE_URL)).toContain(`<loc>${SITE_URL}</loc>`);

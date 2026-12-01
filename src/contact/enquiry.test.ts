@@ -60,3 +60,15 @@ test('invalid input → failed without fetch', async () => {
   expect(await submitEnquiry({ ...valid, name: '' }, 'job', 'k', f)).toBe('failed');
   expect(f).not.toHaveBeenCalled();
 });
+
+test('a stalled request is aborted by the timeout signal → failed', async () => {
+  const timeout = new AbortController();
+  const spy = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timeout.signal);
+  const stalled = vi.fn((_url: unknown, init?: RequestInit) =>
+    new Promise<Response>((_, reject) => init!.signal!.addEventListener('abort', () => reject(new Error('aborted')))));
+  const pending = submitEnquiry(valid, 'job', 'k', stalled as unknown as typeof fetch);
+  timeout.abort();
+  expect(await pending).toBe('failed');
+  expect(spy).toHaveBeenCalledWith(15_000);
+  spy.mockRestore();
+});

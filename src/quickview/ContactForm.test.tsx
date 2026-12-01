@@ -70,3 +70,20 @@ test('status is announced', async () => {
   const msg = await screen.findByText(/Message sent/);
   expect(msg.closest('[aria-live="polite"]')).not.toBeNull();
 });
+
+test('invalid submit focuses the first invalid field', () => {
+  const { form } = setup();
+  fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Ann' } });
+  fireEvent.submit(form);
+  expect(document.activeElement).toBe(screen.getByLabelText('Your email'));
+});
+
+test('honeypot filled: no analytics event even though result is sent', async () => {
+  mocked.mockResolvedValue('sent');
+  const { form } = setup();
+  fill();
+  fireEvent.click(form.querySelector('input[name="botcheck"]')!);
+  fireEvent.submit(form);
+  await screen.findByText(/Message sent/);
+  expect(track).not.toHaveBeenCalled();
+});

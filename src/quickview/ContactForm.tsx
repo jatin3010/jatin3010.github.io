@@ -24,7 +24,13 @@ export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; acc
     const get = (k: string) => String(data.get(k) ?? '');
     const input = { name: get('name'), email: get('email'), company: get('company'), message: get('message'), botcheck: data.get('botcheck') ? 'on' : '' };
     const v = validateEnquiry(input);
-    if (!v.ok) { setErrors(v.errors); setStatus(''); return; }
+    if (!v.ok) {
+      setErrors(v.errors);
+      setStatus('');
+      const first = (['name', 'email', 'company', 'message'] as const).find((k) => v.errors[k]);
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
     setErrors({});
     busy.current = true;
     setSending(true);
@@ -35,7 +41,7 @@ export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; acc
     if (result === 'sent') {
       form.reset();
       setStatus(SUCCESS_MESSAGE);
-      track(job ? 'form-sent-job' : 'form-sent-freelance');
+      if (!input.botcheck) track(job ? 'form-sent-job' : 'form-sent-freelance');
     } else {
       setStatus(`Couldn't send. Email me directly at ${email}.`);
     }
@@ -46,7 +52,8 @@ export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; acc
     const common = {
       id, name: f, 'aria-invalid': errors[f] ? true : undefined,
       'aria-describedby': errors[f] ? `${id}-error` : undefined,
-      required: f !== 'company', autoComplete: f === 'company' ? 'organization' : f === 'message' ? 'off' : f,
+      required: f !== 'company',
+      ...(f === 'message' ? { minLength: 10, maxLength: 5000 } : { maxLength: 100 }), autoComplete: f === 'company' ? 'organization' : f === 'message' ? 'off' : f,
     };
     return (
       <div className="field">
@@ -58,7 +65,7 @@ export function ContactForm({ kind, accessKey, email }: { kind: EnquiryKind; acc
   };
 
   return (
-    <form action={WEB3FORMS_URL} method="post" onSubmit={onSubmit} noValidate>
+    <form action={WEB3FORMS_URL} method="post" onSubmit={onSubmit}>
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="subject" value={job ? '[Job] Job offer' : '[Freelance] Project enquiry'} />
       <input type="hidden" name="redirect" value={`${SITE_URL}#thanks`} />

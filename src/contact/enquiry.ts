@@ -45,6 +45,7 @@ export async function submitEnquiry(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(buildEnquiryPayload(input, kind, accessKey)),
+      signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) return 'failed';
     const body = await res.json();
