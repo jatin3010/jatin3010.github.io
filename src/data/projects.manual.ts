@@ -35,7 +35,7 @@ export const manualProjects: ManualProject[] = [
     need: '6Digit Media is a digital marketing agency in Gurugram offering SEO, paid ads, social media and web design. It needed a site that explains these services and turns visitors into enquiries.',
     result: 'A site with service and project pages, a contact form that sends email through a PHP mailer, and privacy and terms pages. It also has a sitemap and an llms.txt file so search engines and AI tools can understand it.',
     tools: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-    liveUrl: 'https://6digitmedia.com/', showGithub: true, mission: 'tower', order: 4,
+    liveUrl: 'https://jatin3010.github.io/6digit/', showGithub: true, mission: 'tower', order: 4,
     screenshots: shots('sixdigit', 'Home page of 6Digit Media with the headline Driving six-digit growth for your brand on a deep red background', 'Home page of 6Digit Media on a phone, showing the headline and a Get in touch button'),
   },
 ];
