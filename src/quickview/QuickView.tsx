@@ -4,6 +4,7 @@ import { ProjectDossier } from './ProjectDossier.tsx';
 import { Skills } from './Skills.tsx';
 import { ContactForm, SUCCESS_MESSAGE } from './ContactForm.tsx';
 import { Footer } from './Footer.tsx';
+import './quickview.css';
 
 export function QuickView({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const mail = <p>Or email <a href={`mailto:${profile.email}`}>{profile.email}</a></p>;

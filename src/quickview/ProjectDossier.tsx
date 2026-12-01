@@ -14,9 +14,11 @@ export function ProjectDossier({ project: p }: { project: Project }) {
       <ul>{p.tools.map((t) => <li key={t}>{t}</li>)}</ul>
       <h4>The result</h4>
       <p>{p.result}</p>
-      {p.screenshots.map((s) => (
-        <img key={s.src} src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
-      ))}
+      <div className="filmstrip">
+        {p.screenshots.map((s) => (
+          <img key={s.src} src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+        ))}
+      </div>
       <p className="links">
         <a href={p.liveUrl} {...ext}>Visit live site</a>
         {p.githubUrl && <> <a href={p.githubUrl} {...ext}>View on GitHub</a></>}
