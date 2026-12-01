@@ -9,6 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "vitest run",
+    "check-content": "node scripts/check-content.ts",
     "sync-projects": "node scripts/sync-projects.ts",
     "typecheck": "tsc --noEmit"
   },
