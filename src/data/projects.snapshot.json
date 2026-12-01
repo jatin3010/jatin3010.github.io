@@ -1,0 +1,53 @@
+[
+  {
+    "name": "6digit",
+    "isPrivate": false,
+    "description": null,
+    "homepage": null,
+    "topics": [],
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "PHP"
+    ],
+    "updatedAt": "2026-11-21T08:26:56Z"
+  },
+  {
+    "name": "gicw-website",
+    "isPrivate": true,
+    "description": null,
+    "homepage": null,
+    "topics": [],
+    "languages": [],
+    "updatedAt": "2026-11-25T15:35:11Z"
+  },
+  {
+    "name": "ifdcglobal",
+    "isPrivate": false,
+    "description": "IFDC Global website (static site)",
+    "homepage": null,
+    "topics": [],
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Shell"
+    ],
+    "updatedAt": "2026-11-25T16:04:21Z"
+  },
+  {
+    "name": "rise-academy",
+    "isPrivate": false,
+    "description": "Rise Academy, Gurugram: English speaking & IELTS coaching website",
+    "homepage": null,
+    "topics": [],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS",
+      "PLpgSQL"
+    ],
+    "updatedAt": "2026-11-25T19:25:23Z"
+  }
+]
